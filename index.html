@@ -32,23 +32,23 @@ h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}
 </main>
 <div id="toast"></div>
 <script>
-var PAI_URL="https://claude.ai/artifact/8q1w4zy5sMEvf35aPyX8kK";
+var PAI_URL="pai.html";
 var subjects=[
-{n:"Matematika",i:"📐",c:"#2563eb"},
-{n:"Bahasa Jawa",i:"🏯",c:"#b45309",url:"https://claude.ai/artifact/TUqZQe3GLKNd96DHKr73FC"},
-{n:"PJOK",i:"⚽",c:"#16a34a",url:"https://claude.ai/artifact/3L8vWdXY1ewFMbBvUiGykq"},
+{n:"Matematika",i:"📐",c:"#2563eb",url:"mtk.html"},
+{n:"Bahasa Jawa",i:"🏯",c:"#b45309",url:"jawa.html"},
+{n:"PJOK",i:"⚽",c:"#16a34a",url:"pjok.html"},
 {n:"Bahasa Indonesia",i:"📚",c:"#dc2626"},
 {n:"PAI",i:"🕌",c:"#0f6b52",url:PAI_URL},
 {n:"Sejarah",i:"🏛️",c:"#7c3aed"},
 {n:"Bahasa Inggris",i:"🔤",c:"#0891b2"},
-{n:"Bahasa Jepang",i:"🎌",c:"#e11d48",url:"https://claude.ai/artifact/1dgeY3DXziZ6ZScFTqx53R"},
+{n:"Bahasa Jepang",i:"🎌",c:"#e11d48",url:"jepang.html"},
 {n:"Pendidikan Pancasila",i:"🦅",c:"#ca8a04"}
 ];
 var grid=document.getElementById("grid"),toast=document.getElementById("toast"),tt;
 function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2200)}
 subjects.forEach(function(s){
   var el;
-  if(s.url){el=document.createElement("a");el.href=s.url;el.target="_blank";el.rel="noopener"}
+  if(s.url){el=document.createElement("a");el.href=s.url;}
   else{el=document.createElement("button");el.type="button";el.onclick=function(){say("Materi "+s.n+" belum ada. Minta dibuatkan dulu ya.")}}
   el.className="card"+(s.url?" on":"");
   el.style.setProperty("--c",s.c);
