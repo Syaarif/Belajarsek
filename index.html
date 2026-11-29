@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mau Belajar Apa Hari Ini?</title>
+<style>
+:root{--bg:#faf8f3;--card:#fff;--ink:#1d2a26;--mute:#5d6b66;--pri:#0f6b52;--line:#dcd8cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a17;--card:#1b2622;--ink:#e8efec;--mute:#9db0a9;--pri:#5fd0aa;--line:#31403a}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:auto;padding:30px 18px 50px}
+h1{font-size:1.7rem;line-height:1.2;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:left;font:inherit;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:14px;min-height:112px;cursor:pointer;transition:transform .12s}
+.card:active{transform:scale(.97)}
+.ic{font-size:1.8rem;line-height:1}
+.nm{font-weight:700;font-size:1.02rem}
+.st{font-size:.78rem;color:var(--mute);margin-top:auto}
+.on .st{color:var(--pri);font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:.25s;max-width:90%;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<main>
+<h1>Mau belajar apa hari ini?</h1>
+<p class="sub">Pilih mata pelajaran di bawah.</p>
+<div class="grid" id="grid"></div>
+</main>
+<div id="toast"></div>
+<script>
+var PAI_URL="https://claude.ai/artifact/8q1w4zy5sMEvf35aPyX8kK";
+var subjects=[
+{n:"Matematika",i:"📐",c:"#2563eb"},
+{n:"Bahasa Jawa",i:"🏯",c:"#b45309",url:"https://claude.ai/artifact/TUqZQe3GLKNd96DHKr73FC"},
+{n:"PJOK",i:"⚽",c:"#16a34a",url:"https://claude.ai/artifact/3L8vWdXY1ewFMbBvUiGykq"},
+{n:"Bahasa Indonesia",i:"📚",c:"#dc2626"},
+{n:"PAI",i:"🕌",c:"#0f6b52",url:PAI_URL},
+{n:"Sejarah",i:"🏛️",c:"#7c3aed"},
+{n:"Bahasa Inggris",i:"🔤",c:"#0891b2"},
+{n:"Bahasa Jepang",i:"🎌",c:"#e11d48",url:"https://claude.ai/artifact/1dgeY3DXziZ6ZScFTqx53R"},
+{n:"Pendidikan Pancasila",i:"🦅",c:"#ca8a04"}
+];
+var grid=document.getElementById("grid"),toast=document.getElementById("toast"),tt;
+function say(t){toast.textContent=t;toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2200)}
+subjects.forEach(function(s){
+  var el;
+  if(s.url){el=document.createElement("a");el.href=s.url;el.target="_blank";el.rel="noopener"}
+  else{el=document.createElement("button");el.type="button";el.onclick=function(){say("Materi "+s.n+" belum ada. Minta dibuatkan dulu ya.")}}
+  el.className="card"+(s.url?" on":"");
+  el.style.setProperty("--c",s.c);
+  el.innerHTML='<span class="ic">'+s.i+'</span><span class="nm">'+s.n+'</span><span class="st">'+(s.url?"Materi tersedia":"Segera hadir")+'</span>';
+  grid.appendChild(el);
+});
+</script>
+</body>
+</html>
